@@ -1,4 +1,5 @@
 # fabikmate.hu
 
-Only the domain-name holding page is published.
-Portfolio development continues locally; no test portfolio is deployed.
+The root displays only the domain-name holding page.
+
+`/677` is a public device-testing copy of local portfolio version 119, excluded from search indexing. Media assets are included in `public/assets`.

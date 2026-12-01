@@ -1,4 +1,14 @@
 {
   "framework": null,
-  "outputDirectory": "public"
+  "outputDirectory": "public",
+  "rewrites": [
+    {
+      "source": "/677",
+      "destination": "/677.html"
+    },
+    {
+      "source": "/677/",
+      "destination": "/677.html"
+    }
+  ]
 }
