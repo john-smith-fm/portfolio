@@ -951,3 +951,57 @@ body{font-size:clamp(16px, 1.25vw, 19px);line-height:1.45;letter-spacing:-0.005e
 @media (max-width: 600px){#project-4 .mobile-story{color:rgb(255, 255, 255);}}
 
 .viewport-probe{position:fixed;top:0;left:0;width:0;height:100vh;height:100svh;visibility:hidden;pointer-events:none;z-index:-1}
+
+/* UX: navigation and accessible controls. */
+#intro{position:relative}
+.intro-scroll{position:absolute;bottom:20px;left:calc(50% - 22px);width:44px;height:44px;display:grid;place-items:center;font-size:26px;animation:intro-cue 2s ease-in-out infinite}
+@keyframes intro-cue{50%{transform:translateY(5px)}}
+.nav-links{position:relative;align-items:center}
+.work-menu-toggle{border:0;background:transparent;color:var(--blue);font:inherit;min-height:44px;padding:8px 10px;white-space:nowrap}
+.work-menu{position:absolute;right:0;top:calc(100% + 12px);width:min(360px,calc(100vw - 32px));max-height:70vh;max-height:70svh;overflow:auto;background:white;color:var(--blue);border:1px solid var(--blue);padding:12px;box-shadow:0 10px 24px #0001;z-index:1001}
+.work-menu[hidden]{display:none}
+.work-menu a{display:flex;align-items:center;min-height:44px;padding:8px 12px;font-size:16px;line-height:1.35}
+.name,.contact-email,.contact-phone a{display:inline-flex;align-items:center;min-height:44px;min-width:44px}
+.back-top{display:inline-flex;align-items:center;min-height:44px;margin-top:32px;font-size:16px}
+.misc-controls button{display:inline-grid;place-items:center;width:44px;height:44px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit;font-size:24px}
+#misc .misc-controls{display:flex;gap:8px;max-width:none;flex-wrap:nowrap;margin:0;color:white}
+#misc .misc-heading{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.misc-controls button:disabled{opacity:.35}
+.project .project-story{position:relative}
+@media(min-width:1101px) and (min-height:621px) and (prefers-reduced-motion:no-preference){
+ .project .story-page.is-inactive{position:absolute;width:1px;height:1px;padding:0;margin:0;clip-path:inset(50%);overflow:hidden;opacity:0}
+ #project-6 .project-info{overflow-y:auto;overscroll-behavior:auto}
+ #project-6 .story-page{position:static;opacity:1;clip-path:none;height:auto;width:auto;margin-bottom:24px}
+ #project-6 .story-navigation{display:none}
+}
+@media(max-width:1100px),(max-height:620px),(prefers-reduced-motion:reduce){
+ #misc{--misc-image-height:min(43vh,calc((100vw - 64px)*.85/2.4));--misc-image-height:min(43svh,calc((100vw - 64px)*.85/2.4))}
+ #misc .misc-track{overflow-x:auto;scroll-snap-type:x proximity}
+ #misc .misc-card{scroll-snap-align:start}
+ .project .story-page.is-inactive{position:static;opacity:1;clip-path:none;height:auto;width:auto}
+}
+@media(max-width:600px){
+ .project .tags span{font-size:13px}
+ .nav-links{gap:4px}
+ .work-menu-toggle{font-size:14px;padding-inline:4px}
+ .nav .nav-cta{padding-inline:12px}
+ #misc .misc-track{overflow-x:visible}
+}
+@media(prefers-reduced-motion:reduce){.intro-scroll{animation:none}}
+/* No-JavaScript reading path: all project copy and sheets stay in normal flow. */
+.no-js .project,.no-js .project .project-stage{height:auto;position:static;min-height:0}
+.no-js .project .project-info{position:static;max-height:none;overflow:visible}
+.no-js .project .project-story{display:block}
+.no-js .project .story-page{display:block;position:static;opacity:1;clip-path:none;height:auto;width:auto;margin-bottom:24px}
+.no-js .project .image-stack{height:auto;overflow:visible}
+.no-js .project .project-image{position:relative;inset:auto;height:auto;transform:none!important;margin:0 0 24px}
+.no-js .project .zenthe-sheet{position:static;transform:none!important;margin:0;height:50vh;min-height:240px}
+.no-js .project .image-caption,.no-js .story-navigation,.no-js .misc-controls,.no-js .work-menu-toggle{display:none}
+.nojs-work-menu{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:48px}
+.nojs-work-menu a{display:flex;align-items:center;min-height:44px;padding:8px}
+/* Unapproved contrast alternative, activated only with ?contrast=1. */
+:root{--red-text:var(--red)}
+html.contrast-preview{--red-text:#d00000}
+html.contrast-preview #project-2 .project-info :is(h2,h3,p,a,.tags),html.contrast-preview #project-5 :is(h2,h3,p,a,.tags span){color:var(--red-text)}
+
+.nav .nav-cta{min-height:44px}

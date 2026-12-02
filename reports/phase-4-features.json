@@ -1,0 +1,19 @@
+{
+  "introHeaderHidden": true,
+  "headerAfter45px": true,
+  "menuKeyboard": true,
+  "scoreWheelScrollsPage": true,
+  "horizontalGesture": true,
+  "findReveal": true,
+  "mobileVideoPaused": true,
+  "mobileTagSize": "13px",
+  "scorePlaying": true,
+  "audioContext": "running",
+  "mobileRotation": "matrix(0, 1, -1, 0, -304.883, -171.492)",
+  "noJsTextVisible": true,
+  "noJsScoreStatic": true,
+  "logoFilter": "url(\"#logo-brand-blue\")",
+  "defaultRed": "rgb(255, 0, 0)",
+  "alternativeRed": "rgb(208, 0, 0)",
+  "errors": []
+}
