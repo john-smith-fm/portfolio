@@ -1,0 +1,458 @@
+[
+  {
+    "key": "1440x900-normal-full-0",
+    "percent": 0
+  },
+  {
+    "key": "1440x900-normal-project-1-0",
+    "percent": 0
+  },
+  {
+    "key": "1440x900-normal-project-1-0.5",
+    "percent": 0.06851851851851852
+  },
+  {
+    "key": "1440x900-normal-project-2-0",
+    "percent": 0
+  },
+  {
+    "key": "1440x900-normal-project-2-0.5",
+    "percent": 0
+  },
+  {
+    "key": "1440x900-normal-project-3-0",
+    "percent": 0
+  },
+  {
+    "key": "1440x900-normal-project-3-0.5",
+    "percent": 0
+  },
+  {
+    "key": "1440x900-normal-project-5-0",
+    "percent": 0
+  },
+  {
+    "key": "1440x900-normal-project-5-0.5",
+    "percent": 0
+  },
+  {
+    "key": "1440x900-normal-project-4-0",
+    "percent": 0
+  },
+  {
+    "key": "1440x900-normal-project-4-0.5",
+    "percent": 0
+  },
+  {
+    "key": "1440x900-normal-project-6-0",
+    "percent": 0
+  },
+  {
+    "key": "1440x900-normal-project-6-0.5",
+    "percent": 0
+  },
+  {
+    "key": "1440x900-normal-project-7-0",
+    "percent": 0
+  },
+  {
+    "key": "1440x900-normal-project-7-0.5",
+    "percent": 0
+  },
+  {
+    "key": "1440x900-normal-project-8-0",
+    "percent": 0
+  },
+  {
+    "key": "1440x900-normal-project-8-0.5",
+    "percent": 0
+  },
+  {
+    "key": "1440x900-reduce-full-0",
+    "percent": 0
+  },
+  {
+    "key": "1440x900-nojs-full-0",
+    "percent": 0
+  },
+  {
+    "key": "1280x720-normal-full-0",
+    "percent": 0
+  },
+  {
+    "key": "1280x720-normal-project-1-0",
+    "percent": 0
+  },
+  {
+    "key": "1280x720-normal-project-1-0.5",
+    "percent": 0
+  },
+  {
+    "key": "1280x720-normal-project-2-0",
+    "percent": 0
+  },
+  {
+    "key": "1280x720-normal-project-2-0.5",
+    "percent": 0
+  },
+  {
+    "key": "1280x720-normal-project-3-0",
+    "percent": 0
+  },
+  {
+    "key": "1280x720-normal-project-3-0.5",
+    "percent": 0.035590277777777776
+  },
+  {
+    "key": "1280x720-normal-project-5-0",
+    "percent": 0
+  },
+  {
+    "key": "1280x720-normal-project-5-0.5",
+    "percent": 0
+  },
+  {
+    "key": "1280x720-normal-project-4-0",
+    "percent": 0
+  },
+  {
+    "key": "1280x720-normal-project-4-0.5",
+    "percent": 0
+  },
+  {
+    "key": "1280x720-normal-project-6-0",
+    "percent": 0
+  },
+  {
+    "key": "1280x720-normal-project-6-0.5",
+    "percent": 0
+  },
+  {
+    "key": "1280x720-normal-project-7-0",
+    "percent": 0
+  },
+  {
+    "key": "1280x720-normal-project-7-0.5",
+    "percent": 0
+  },
+  {
+    "key": "1280x720-normal-project-8-0",
+    "percent": 0
+  },
+  {
+    "key": "1280x720-normal-project-8-0.5",
+    "percent": 0
+  },
+  {
+    "key": "1280x720-reduce-full-0",
+    "percent": 0
+  },
+  {
+    "key": "1280x720-nojs-full-0",
+    "percent": 0
+  },
+  {
+    "key": "1024x768-normal-full-0",
+    "percent": 0
+  },
+  {
+    "key": "1024x768-normal-project-1-0",
+    "percent": 0
+  },
+  {
+    "key": "1024x768-normal-project-1-0.5",
+    "percent": 0
+  },
+  {
+    "key": "1024x768-normal-project-2-0",
+    "percent": 0
+  },
+  {
+    "key": "1024x768-normal-project-2-0.5",
+    "percent": 0
+  },
+  {
+    "key": "1024x768-normal-project-3-0",
+    "percent": 0
+  },
+  {
+    "key": "1024x768-normal-project-3-0.5",
+    "percent": 0
+  },
+  {
+    "key": "1024x768-normal-project-5-0",
+    "percent": 0
+  },
+  {
+    "key": "1024x768-normal-project-5-0.5",
+    "percent": 0
+  },
+  {
+    "key": "1024x768-normal-project-4-0",
+    "percent": 0
+  },
+  {
+    "key": "1024x768-normal-project-4-0.5",
+    "percent": 0
+  },
+  {
+    "key": "1024x768-normal-project-6-0",
+    "percent": 0
+  },
+  {
+    "key": "1024x768-normal-project-6-0.5",
+    "percent": 0
+  },
+  {
+    "key": "1024x768-normal-project-7-0",
+    "percent": 0
+  },
+  {
+    "key": "1024x768-normal-project-7-0.5",
+    "percent": 0
+  },
+  {
+    "key": "1024x768-normal-project-8-0",
+    "percent": 0
+  },
+  {
+    "key": "1024x768-normal-project-8-0.5",
+    "percent": 0
+  },
+  {
+    "key": "1024x768-reduce-full-0",
+    "percent": 0
+  },
+  {
+    "key": "1024x768-nojs-full-0",
+    "percent": 0
+  },
+  {
+    "key": "768x1024-normal-full-0",
+    "percent": 0
+  },
+  {
+    "key": "768x1024-normal-project-1-0",
+    "percent": 0
+  },
+  {
+    "key": "768x1024-normal-project-1-0.5",
+    "percent": 0
+  },
+  {
+    "key": "768x1024-normal-project-2-0",
+    "percent": 0
+  },
+  {
+    "key": "768x1024-normal-project-2-0.5",
+    "percent": 0
+  },
+  {
+    "key": "768x1024-normal-project-3-0",
+    "percent": 0
+  },
+  {
+    "key": "768x1024-normal-project-3-0.5",
+    "percent": 0
+  },
+  {
+    "key": "768x1024-normal-project-5-0",
+    "percent": 0
+  },
+  {
+    "key": "768x1024-normal-project-5-0.5",
+    "percent": 0
+  },
+  {
+    "key": "768x1024-normal-project-4-0",
+    "percent": 0
+  },
+  {
+    "key": "768x1024-normal-project-4-0.5",
+    "percent": 0
+  },
+  {
+    "key": "768x1024-normal-project-6-0",
+    "percent": 0
+  },
+  {
+    "key": "768x1024-normal-project-6-0.5",
+    "percent": 0
+  },
+  {
+    "key": "768x1024-normal-project-7-0",
+    "percent": 0
+  },
+  {
+    "key": "768x1024-normal-project-7-0.5",
+    "percent": 0
+  },
+  {
+    "key": "768x1024-normal-project-8-0",
+    "percent": 0
+  },
+  {
+    "key": "768x1024-normal-project-8-0.5",
+    "percent": 0
+  },
+  {
+    "key": "768x1024-reduce-full-0",
+    "percent": 0
+  },
+  {
+    "key": "768x1024-nojs-full-0",
+    "percent": 0
+  },
+  {
+    "key": "375x812-normal-full-0",
+    "percent": 0
+  },
+  {
+    "key": "375x812-normal-project-1-0",
+    "percent": 0
+  },
+  {
+    "key": "375x812-normal-project-1-0.5",
+    "percent": 0
+  },
+  {
+    "key": "375x812-normal-project-2-0",
+    "percent": 0
+  },
+  {
+    "key": "375x812-normal-project-2-0.5",
+    "percent": 0
+  },
+  {
+    "key": "375x812-normal-project-3-0",
+    "percent": 0
+  },
+  {
+    "key": "375x812-normal-project-3-0.5",
+    "percent": 0
+  },
+  {
+    "key": "375x812-normal-project-5-0",
+    "percent": 0
+  },
+  {
+    "key": "375x812-normal-project-5-0.5",
+    "percent": 0
+  },
+  {
+    "key": "375x812-normal-project-4-0",
+    "percent": 0
+  },
+  {
+    "key": "375x812-normal-project-4-0.5",
+    "percent": 0
+  },
+  {
+    "key": "375x812-normal-project-6-0",
+    "percent": 0
+  },
+  {
+    "key": "375x812-normal-project-6-0.5",
+    "percent": 0
+  },
+  {
+    "key": "375x812-normal-project-7-0",
+    "percent": 0
+  },
+  {
+    "key": "375x812-normal-project-7-0.5",
+    "percent": 0
+  },
+  {
+    "key": "375x812-normal-project-8-0",
+    "percent": 0
+  },
+  {
+    "key": "375x812-normal-project-8-0.5",
+    "percent": 0
+  },
+  {
+    "key": "375x812-reduce-full-0",
+    "percent": 0
+  },
+  {
+    "key": "375x812-nojs-full-0",
+    "percent": 0
+  },
+  {
+    "key": "812x375-normal-full-0",
+    "percent": 0
+  },
+  {
+    "key": "812x375-normal-project-1-0",
+    "percent": 0
+  },
+  {
+    "key": "812x375-normal-project-1-0.5",
+    "percent": 0
+  },
+  {
+    "key": "812x375-normal-project-2-0",
+    "percent": 0
+  },
+  {
+    "key": "812x375-normal-project-2-0.5",
+    "percent": 0
+  },
+  {
+    "key": "812x375-normal-project-3-0",
+    "percent": 0
+  },
+  {
+    "key": "812x375-normal-project-3-0.5",
+    "percent": 0
+  },
+  {
+    "key": "812x375-normal-project-5-0",
+    "percent": 0
+  },
+  {
+    "key": "812x375-normal-project-5-0.5",
+    "percent": 0
+  },
+  {
+    "key": "812x375-normal-project-4-0",
+    "percent": 0
+  },
+  {
+    "key": "812x375-normal-project-4-0.5",
+    "percent": 0
+  },
+  {
+    "key": "812x375-normal-project-6-0",
+    "percent": 0
+  },
+  {
+    "key": "812x375-normal-project-6-0.5",
+    "percent": 0
+  },
+  {
+    "key": "812x375-normal-project-7-0",
+    "percent": 0
+  },
+  {
+    "key": "812x375-normal-project-7-0.5",
+    "percent": 0
+  },
+  {
+    "key": "812x375-normal-project-8-0",
+    "percent": 0
+  },
+  {
+    "key": "812x375-normal-project-8-0.5",
+    "percent": 0
+  },
+  {
+    "key": "812x375-reduce-full-0",
+    "percent": 0
+  },
+  {
+    "key": "812x375-nojs-full-0",
+    "percent": 0
+  }
+]
