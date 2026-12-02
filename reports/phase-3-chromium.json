@@ -1,0 +1,212 @@
+[
+  {
+    "key": "1440x900-normal",
+    "errors": [],
+    "overflow": false,
+    "fonts": "\"Cinke Sans Beta\"",
+    "missingImages": [],
+    "score": {
+      "playing": "playing",
+      "points": 65,
+      "width": 888,
+      "height": 666,
+      "navOverflow": false
+    }
+  },
+  {
+    "key": "1440x900-reduce",
+    "errors": [],
+    "overflow": false,
+    "fonts": "\"Cinke Sans Beta\"",
+    "missingImages": [],
+    "score": {
+      "playing": "playing",
+      "points": 65,
+      "width": 1344,
+      "height": 648,
+      "navOverflow": false
+    }
+  },
+  {
+    "key": "1440x900-nojs",
+    "errors": [],
+    "overflow": false,
+    "fonts": "\"Cinke Sans Beta\"",
+    "missingImages": []
+  },
+  {
+    "key": "1280x720-normal",
+    "errors": [],
+    "overflow": false,
+    "fonts": "\"Cinke Sans Beta\"",
+    "missingImages": [],
+    "score": {
+      "playing": "playing",
+      "points": 65,
+      "width": 781,
+      "height": 533,
+      "navOverflow": false
+    }
+  },
+  {
+    "key": "1280x720-reduce",
+    "errors": [],
+    "overflow": false,
+    "fonts": "\"Cinke Sans Beta\"",
+    "missingImages": [],
+    "score": {
+      "playing": "playing",
+      "points": 65,
+      "width": 1184,
+      "height": 518,
+      "navOverflow": false
+    }
+  },
+  {
+    "key": "1280x720-nojs",
+    "errors": [],
+    "overflow": false,
+    "fonts": "\"Cinke Sans Beta\"",
+    "missingImages": []
+  },
+  {
+    "key": "1024x768-normal",
+    "errors": [],
+    "overflow": false,
+    "fonts": "\"Cinke Sans Beta\"",
+    "missingImages": [],
+    "score": {
+      "playing": "playing",
+      "points": 65,
+      "width": 960,
+      "height": 553,
+      "navOverflow": false
+    }
+  },
+  {
+    "key": "1024x768-reduce",
+    "errors": [],
+    "overflow": false,
+    "fonts": "\"Cinke Sans Beta\"",
+    "missingImages": [],
+    "score": {
+      "playing": "playing",
+      "points": 65,
+      "width": 960,
+      "height": 553,
+      "navOverflow": false
+    }
+  },
+  {
+    "key": "1024x768-nojs",
+    "errors": [],
+    "overflow": false,
+    "fonts": "\"Cinke Sans Beta\"",
+    "missingImages": []
+  },
+  {
+    "key": "768x1024-normal",
+    "errors": [],
+    "overflow": false,
+    "fonts": "\"Cinke Sans Beta\"",
+    "missingImages": [],
+    "score": {
+      "playing": "playing",
+      "points": 65,
+      "width": 704,
+      "height": 737,
+      "navOverflow": false
+    }
+  },
+  {
+    "key": "768x1024-reduce",
+    "errors": [],
+    "overflow": false,
+    "fonts": "\"Cinke Sans Beta\"",
+    "missingImages": [],
+    "score": {
+      "playing": "playing",
+      "points": 65,
+      "width": 704,
+      "height": 737,
+      "navOverflow": false
+    }
+  },
+  {
+    "key": "768x1024-nojs",
+    "errors": [],
+    "overflow": false,
+    "fonts": "\"Cinke Sans Beta\"",
+    "missingImages": []
+  },
+  {
+    "key": "375x812-normal",
+    "errors": [],
+    "overflow": false,
+    "fonts": "\"Cinke Sans Beta\"",
+    "missingImages": [],
+    "score": {
+      "playing": "playing",
+      "points": 65,
+      "width": 610,
+      "height": 343,
+      "navOverflow": false
+    }
+  },
+  {
+    "key": "375x812-reduce",
+    "errors": [],
+    "overflow": false,
+    "fonts": "\"Cinke Sans Beta\"",
+    "missingImages": [],
+    "score": {
+      "playing": "playing",
+      "points": 65,
+      "width": 610,
+      "height": 343,
+      "navOverflow": false
+    }
+  },
+  {
+    "key": "375x812-nojs",
+    "errors": [],
+    "overflow": false,
+    "fonts": "\"Cinke Sans Beta\"",
+    "missingImages": []
+  },
+  {
+    "key": "812x375-normal",
+    "errors": [],
+    "overflow": false,
+    "fonts": "\"Cinke Sans Beta\"",
+    "missingImages": [],
+    "score": {
+      "playing": "playing",
+      "points": 65,
+      "width": 748,
+      "height": 420,
+      "navOverflow": false
+    }
+  },
+  {
+    "key": "812x375-reduce",
+    "errors": [],
+    "overflow": false,
+    "fonts": "\"Cinke Sans Beta\"",
+    "missingImages": [],
+    "score": {
+      "playing": "playing",
+      "points": 65,
+      "width": 748,
+      "height": 420,
+      "navOverflow": false
+    }
+  },
+  {
+    "key": "812x375-nojs",
+    "errors": [],
+    "overflow": false,
+    "fonts": "\"Cinke Sans Beta\"",
+    "missingImages": []
+  }
+]
