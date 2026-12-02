@@ -1014,7 +1014,7 @@ html.contrast-preview #project-2 .project-info :is(h2,h3,p,a,.tags),html.contras
 #top:focus,.project:focus{outline:none;box-shadow:none}
 .project{scroll-margin-top:80px}
 .intro-scroll:hover,.intro-scroll:focus-visible{color:#ff0000;text-decoration:none}
-#project-2 .project-info :is(h2,h3,p,a,.tags),#project-5 :is(h2,h3,p,a,.tags span){color:#c40000}
+#project-2 .project-info :is(h2,h3,p,a,.tags,.tags span),#project-5 :is(h2,h3,p,a,.tags span){color:#c40000}
 .themed.dark :is(.project-description,.project-client,.tags span,.misc-caption span){color:#fff}
 .emirates-controls{display:none}
 #project-5 .emirates-part:not(:first-child){display:none}
