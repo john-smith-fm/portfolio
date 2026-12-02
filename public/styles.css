@@ -1005,3 +1005,33 @@ html.contrast-preview{--red-text:#d00000}
 html.contrast-preview #project-2 .project-info :is(h2,h3,p,a,.tags),html.contrast-preview #project-5 :is(h2,h3,p,a,.tags span){color:var(--red-text)}
 
 .nav .nav-cta{min-height:44px}
+
+/* Keyboard access and approved text contrast. Brand artwork stays unchanged. */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip-link{position:fixed;top:8px;left:8px;z-index:10000;background:#fff;color:#002fa7;padding:12px 20px;transform:translateY(-200%)}
+.skip-link:focus{transform:none}
+:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 6px #002fa7}
+#top:focus,.project:focus{outline:none;box-shadow:none}
+.project{scroll-margin-top:80px}
+.intro-scroll:hover,.intro-scroll:focus-visible{color:#ff0000;text-decoration:none}
+#project-2 .project-info :is(h2,h3,p,a,.tags),#project-5 :is(h2,h3,p,a,.tags span){color:#c40000}
+.themed.dark :is(.project-description,.project-client,.tags span,.misc-caption span){color:#fff}
+.emirates-controls{display:none}
+#project-5 .emirates-part:not(:first-child){display:none}
+@media(min-width:1101px) and (min-height:621px) and (prefers-reduced-motion:no-preference){
+ #project-5{height:250svh!important}
+ #project-5 .project-stage{position:sticky;top:0;height:100svh!important}
+ #project-5 .image-stack{position:relative;aspect-ratio:842 / 622;height:auto!important;max-height:70svh}
+ #project-5 .emirates-part,#project-5 .emirates-part:not(:first-child){display:block;position:absolute;inset:0 0 auto;aspect-ratio:842 / var(--slice);height:auto!important;overflow:hidden;visibility:hidden;pointer-events:none}
+ #project-5 .emirates-part.is-current{visibility:visible;pointer-events:auto}
+ #project-5 .emirates-part picture{position:absolute;inset:0;display:block}
+ #project-5 .emirates-part img{position:absolute;top:var(--offset);left:0;width:100%;height:var(--full-height)!important;max-height:none;object-fit:fill}
+ #project-5 .emirates-controls{display:flex;gap:12px}
+ .emirates-controls button{width:44px;height:44px;border:1px solid #c40000;background:white;color:#c40000;font-size:24px}
+ .emirates-controls button:disabled{opacity:.35}
+ .no-js #project-5{height:auto!important}.no-js #project-5 .project-stage{position:static;height:auto!important}
+ .no-js #project-5 .emirates-part:first-child{position:relative;visibility:visible;aspect-ratio:842/1630}
+ .no-js #project-5 .image-stack{aspect-ratio:842/1630;max-height:none}
+ .no-js #project-5 .emirates-part img{position:static;height:auto!important}
+ .no-js #project-5 .emirates-controls{display:none}
+}
