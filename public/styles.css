@@ -1035,3 +1035,7 @@ html.contrast-preview #project-2 .project-info :is(h2,h3,p,a,.tags),html.contras
  .no-js #project-5 .emirates-part img{position:static;height:auto!important}
  .no-js #project-5 .emirates-controls{display:none}
 }
+
+.misc-project-copy{grid-column:1/-1;width:100%;font-size:16px;line-height:1.45;margin-top:12px;color:inherit}.misc-project-copy summary{cursor:pointer;min-height:44px;padding:10px 0}.misc-project-copy>div{max-height:160px;overflow:auto;padding-right:12px}.misc-project-copy h4{font-size:inherit;margin:16px 0 6px}.misc-project-copy p{font-size:inherit;margin:0 0 12px}
+
+:is(#project-1,#project-2,#project-3,#project-7,#project-8) :is(h2,.pdf-project-subtitle){overflow-wrap:anywhere;hyphens:auto}
