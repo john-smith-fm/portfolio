@@ -1,0 +1,57 @@
+{
+  "source": "../../references/FABIKMATE_portfolio_BKK.pdf",
+  "crops_1000px_reference": [
+    [
+      "zenthe-logo",
+      2,
+      [
+        600,
+        225,
+        845,
+        497
+      ]
+    ],
+    [
+      "zenthe-award",
+      2,
+      [
+        806,
+        43,
+        930,
+        157
+      ]
+    ],
+    [
+      "zenthe-system",
+      3,
+      [
+        51,
+        50,
+        435,
+        205
+      ]
+    ],
+    [
+      "zenthe-city",
+      3,
+      [
+        687,
+        49,
+        973,
+        195
+      ]
+    ],
+    [
+      "zenthe-portal",
+      3,
+      [
+        237,
+        212,
+        977,
+        540
+      ]
+    ]
+  ],
+  "byd": "Existing extracted PDF page 4 artworks, unchanged",
+  "font": "Local installed CinkeSansBeta-VF.ttf, copied without alteration; license not verified"
+}

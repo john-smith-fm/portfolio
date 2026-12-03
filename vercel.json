@@ -9,6 +9,14 @@
     {
       "source": "/677/",
       "destination": "/677.html"
+    },
+    {
+      "source": "/hello",
+      "destination": "/hello/index.html"
+    },
+    {
+      "source": "/hello/",
+      "destination": "/hello/index.html"
     }
   ]
 }
