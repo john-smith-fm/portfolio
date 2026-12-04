@@ -20,3 +20,16 @@ html{scroll-padding-top:88px}body{background:#fff;color:#002fa7}figure{margin:0}
 @media(max-width:700px){.byd-event-art{position:static;width:100%;padding:0 12px;grid-column:1/-1}.campaign-pair{padding:20px;gap:24px;grid-template-columns:1fr}.campaign-photo{padding:0}.campaign-photo figcaption{font-size:13px}.campaign-poster{width:80%;justify-self:center}}
 /* Local-only Koch motion integration; SVGs retain original outlined artwork. */
 .koch-evolution .koch-logo-change{display:flex;align-items:center;justify-content:center;gap:12%;padding:3cqw 1.8cqw}.koch-logo-change .koch-old-logo{width:26%;height:auto}.koch-logo-change .koch-new-logo{width:39%;height:auto}.koch-logo-change span{color:#fff;font-size:20px}.koch-evolution .koch-turn{padding:1.6cqw;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}.koch-turn-stage{width:100%;aspect-ratio:1;display:grid;place-items:center}.koch-turn-stage .koch-turn-logo{width:65%;height:auto;max-height:none;transform-origin:center}.koch-turn-replay{color:#fff;border:1px solid #fff;background:transparent;border-radius:50%;width:48px;height:48px;padding:0;font:inherit;font-size:13px}.koch-turn-replay[hidden]{display:none}.koch-turn-replay:hover{background:#0044c9}.koch-turn-replay:focus-visible{outline:2px solid #fff;outline-offset:4px}.koch-bottles{overflow:hidden}@media(max-width:700px){.koch-evolution .koch-logo-change{padding:18px 12px;gap:8%}.koch-logo-change .koch-old-logo{width:30%}.koch-logo-change .koch-new-logo{width:45%}.koch-evolution .koch-turn{padding:16px}.koch-turn-stage{min-height:110px}.koch-turn-replay{font-size:12px}}
+
+/* Tablet Nostra composition; the mobile and desktop arrangements remain independent. */
+@media(min-width:701px) and (max-width:1100px){
+ .nostra-layout{display:grid;grid-template-columns:1fr 1fr;align-items:start}
+ .nostra-layout .nostra-editorial,.nostra-layout .nostra-posters{display:contents}
+ .nostra-layout .nostra-task{grid-column:1;grid-row:1;align-self:stretch;border:0;border-right:1px solid var(--line);padding:24px}
+ .nostra-layout .nostra-posters>figure:first-child{grid-column:2;grid-row:1/3;margin:0;padding:24px}
+ .nostra-layout .rationale{grid-column:1;grid-row:2;align-self:stretch;padding:24px;border:0;border-top:1px solid var(--line);border-right:1px solid var(--line)}
+ .nostra-layout .mockup.folded{grid-column:1;grid-row:3;width:110%;max-width:none;margin:24px 0 0 -12px;align-self:start}
+ .nostra-layout .mockup.spread{grid-column:2;grid-row:3;width:100%;max-width:none;margin:32% 0 32px 0;align-self:center;justify-self:end}
+ .nostra-layout .nostra-posters>figure:last-child{grid-column:1/-1;grid-row:4;width:50%;justify-self:center;margin:0;padding:24px;border-top:0}
+ .nostra-layout .nostra-bird{width:50%;margin:32px 0 0 auto}
+}

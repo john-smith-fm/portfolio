@@ -11,7 +11,7 @@ export const defaults={
  nostra:{...base,intro:1000,stagger:160,y:28,rotation:2,scale:.97,order:[0,1,2,3,4]},
  koch:{...base,intro:1200,stagger:180,distance:8,rotation:90,y:0,scale:1,logoDuration:1800},
  ciao:{...base,intro:1000,stagger:240,y:18,scale:.88,weightStart:100,weightMid:900,weightEnd:700,elements:[{delay:0,weightStart:400,weightMid:400,weightEnd:400,scale:1},{delay:240,weightStart:200,weightMid:200,weightEnd:200,scale:1},{delay:480,weightStart:100,weightMid:900,weightEnd:700,scale:.88}]},
- score:{...base,intro:700,outro:450}
+ score:{...base,intro:1800,outro:450,bounceHeight:.22,bounceSpeed:1,bounceCount:4}
 };
 // Imported drafts remain local to the Lab. Reviewed values can be promoted here explicitly.
 export function validate(id,input){
@@ -21,8 +21,9 @@ export function validate(id,input){
   if(!(key in result))continue;
   if(typeof result[key]==='number'){
    if(!Number.isFinite(value))throw Error('Érvénytelen szám: '+key);
+   if(key==='bounceCount'&&!Number.isInteger(value))throw Error('A visszapattanások száma egész szám legyen.');
    const time=/intro|outro|hold|delay|Delay|stagger|Duration|transition/.test(key);
-   const weight=key.startsWith('weight');const bounds=weight?[100,900]:time?[0,10000]:key==='opacity'||key==='threshold'?[0,1]:key==='scale'?[.1,3]:[-360,360];
+   const weight=key.startsWith('weight');const bounds=key==='bounceHeight'?[0,2]:key==='bounceSpeed'?[.25,4]:key==='bounceCount'?[1,12]:weight?[100,900]:time?[0,10000]:key==='opacity'||key==='threshold'?[0,1]:key==='scale'?[.1,3]:[-360,360];
    if(value<bounds[0]||value>bounds[1])throw Error('Tartományon kívüli érték: '+key);result[key]=value;
   }else if(key==='easing'){if(typeof value!=='string'||!CSS.supports('animation-timing-function',value))throw Error('Hibás easing');result[key]=value}
   else if(key==='words'){if(!Array.isArray(value)||!value.length||value.length>50||value.some(w=>typeof w!=='string'||w.length>40))throw Error('Hibás szólista');result[key]=value}

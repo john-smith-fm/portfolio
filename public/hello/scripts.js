@@ -74,3 +74,13 @@ document.documentElement.classList.add('js');
  track.addEventListener('keydown',e=>{if(e.target!==track)return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();move(e.key==='ArrowRight'?1:-1);}if(e.key==='Home'||e.key==='End'){e.preventDefault();track.scrollTo({left:e.key==='Home'?0:track.scrollWidth,behavior:'instant'});}});
  track.addEventListener('scroll',()=>{if(!frame)frame=requestAnimationFrame(status)},{passive:true});addEventListener('resize',status);track.querySelectorAll('img').forEach(img=>img.addEventListener('load',status));status();
 })();
+
+// Move the existing explanation, without duplicating text or animated images.
+(()=>{
+ const explanation=document.querySelector('.nostra .rationale');
+ const home=document.createComment('Nostra explanation home');
+ explanation.before(home);
+ const tablet=matchMedia('(min-width:701px) and (max-width:1100px)');
+ function arrange(){if(tablet.matches)document.querySelector('.nostra-layout').prepend(explanation);else home.after(explanation)}
+ tablet.addEventListener('change',arrange);arrange();
+})();

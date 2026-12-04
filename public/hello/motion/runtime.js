@@ -25,7 +25,15 @@ add('kochTurn','Koch — SVG 90°','.koch-turn',c=>[{el:q('.koch-turn-logo'),dur
 add('kochEvolution','Koch — logóváltás','.koch-logo-change',c=>[basic(q('.koch-new-logo'),{...c,y:0,rotation:0,scale:1})]);
 add('nostra','Nostra Culpa','.nostra-layout',c=>all('.nostra-layout img').map((el,i)=>basic(el,c,c.order.indexOf(i))));
 add('logos','Logók','.logo-grid',c=>all('.client-logo').map((el,i)=>{const layout=c.layout[i],base=Number(el.parentElement.style.getPropertyValue('--optical-scale'))||1;const end={opacity:1,transform:`translate(${layout.x}px,${layout.y}px) scale(${base*layout.size})`};const start={opacity:1,transform:`translate(${layout.x}px,calc(${c.y}% + ${layout.y}px)) scale(${base*layout.size})`};return {el,delay:c.order.indexOf(i)*c.stagger,intro:[start,end],outro:[end,start],final:end}}));
-add('score','Score.','#title-6',()=>[{el:q('.score-dot'),intro:[{color:'#ffffff',transform:'translateY(0)'},{color:'#e6d300',transform:'translateY(-.22em)',offset:.22},{color:'#e6d300',transform:'translateY(0)',offset:.4},{color:'#e6d300',transform:'translateY(-.1em)',offset:.56},{color:'#e6d300',transform:'translateY(0)',offset:.72},{color:'#e6d300',transform:'translateY(-.035em)',offset:.84},{color:'#e6d300',transform:'translateY(0)'}],outro:[{color:'#e6d300'},{color:'#ffffff'}],final:{color:'#ffffff'}}]);
+add('score','Score — pont ugrálása','#title-6',c=>{
+ const mobile=matchMedia('(max-width:700px)').matches,height=c.bounceHeight*(mobile?2:1);
+ const intro=[{color:'#ffffff',transform:'translateY(0)',offset:0}];
+ for(let i=0;i<c.bounceCount;i++){
+  intro.push({color:'#e6d300',transform:`translateY(${-height*Math.pow(.58,i)}em)`,offset:(i+.5)/c.bounceCount});
+  intro.push({color:'#e6d300',transform:'translateY(0)',offset:(i+1)/c.bounceCount});
+ }
+ return [{el:q('.score-dot'),duration:c.intro*(c.bounceCount/4)*(mobile?1.8:1)/c.bounceSpeed,intro,outro:[{color:'#e6d300',transform:'translateY(0)'},{color:'#ffffff',transform:'translateY(0)'}],final:{color:'#ffffff',transform:'translateY(0)'}}];
+});
 add('system','Zenthe — fotók és rácsok','.system-layers',c=>all('.system-layer').map((el,i)=>{const t=basic(el,c,i);t.delay=i===2?c.intro+c.stagger+c.layerDelay:i*c.stagger;t.outroDelay=i===2?0:c.outro;return t}));
 add('portal','Zenthe — portál','.portal-layers',c=>all('.portal-layer').map((el,i)=>{const t=basic(el,{...c,y:i?c.y:0},i);t.delay=i?c.intro+c.layerDelay:0;t.outroDelay=i?0:c.outro;return t}));
 let sloganTimer=0,sloganAnimation=null,sloganIndex=0,sloganGeneration=0;
@@ -40,7 +48,7 @@ add('horizontal','További munkák — nyilak','#misc',c=>all('.gallery-buttons 
 q('#misc-track').addEventListener('scroll',stopHint,{passive:true});
 function configuration(id){return id.startsWith('koch')?'koch':id}
 function update(id,config){const key=configuration(id),next=validate(key,config);configs[key]=next;if(key==='slogan')q('.slogan-detail').textContent=next.words.join(', ');for(const [unitId,unit] of Object.entries(units))if(configuration(unitId)===key)unit.api.update(next)}
-function ready(){send({type:'ready',units:Object.entries(units).filter(([id])=>id!=='score').map(([id,u])=>({id,name:u.name,key:configuration(id),count:u.count})),configs})}
+function ready(){send({type:'ready',units:Object.entries(units).map(([id,u])=>({id,name:u.name,key:configuration(id),count:u.count})),configs})}
 ready();document.documentElement.dataset.motionReady='true';
 
 // Returning to the full local page loads newly applied Lab settings without a reload.
