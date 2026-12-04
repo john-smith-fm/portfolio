@@ -1,0 +1,59 @@
+@font-face{font-family:CinkeMotion;src:url('../fonts/CinkeSansBeta-VF.woff2') format('woff2');font-style:normal;font-weight:100 900;font-display:swap}
+body{font-family:CinkeMotion,sans-serif}
+.kinetic-word{display:inline-block;white-space:nowrap;transform-origin:left center}.contact{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:32px 40px}.contact>div{min-width:0;max-width:100%}.contact-ciao{margin-left:auto;text-align:right;font-size:clamp(58px,8.5vw,136px);font-weight:700;line-height:1.05}.slogan-word{display:inline-block;color:#ff5035;white-space:nowrap;max-width:none;transform-origin:left center}.logo-art{overflow:hidden}.horizontal-hint{display:none}.js .horizontal-hint{display:block;font-size:30px;text-align:right;padding:0 2.8cqw;pointer-events:none;height:0;position:relative;top:-40px}.motion-layer-stack{position:relative}.motion-layer-stack>img{width:100%;display:block}.motion-layer-stack>.motion-overlay{position:absolute;inset:0}.koch-turn-replay[hidden]{display:none}@media(max-width:700px){.js .horizontal-hint{display:none}}@media(prefers-reduced-motion:reduce){.horizontal-hint{transform:none!important}}
+
+/* Wider slogan column: the divider moves right; slogan and logo share a row. */
+.identity-grid{grid-template-columns:22.5% 31.5% 46%}
+.identity-grid .brief-column{grid-column:1;grid-row:1}
+.identity-grid .slogan{grid-column:2;grid-row:1;border-right:1px solid var(--line);border-top:0}
+.identity-grid .logo-cell{grid-column:3;grid-row:1;min-width:0}
+.system-layers,.portal-layers{overflow:hidden;background:#002fa7}
+.system-layers{clip-path:polygon(0 16%,40% 16%,40% 0,100% 0,100% 100%,0 100%)}
+.system-art .system-layer{clip-path:none}
+@media(max-width:700px){
+ .identity-grid{grid-template-columns:minmax(0,1fr) 20%}
+ .identity-grid .brief-column{grid-column:1/-1;grid-row:1}
+ .identity-grid .slogan{grid-column:1;grid-row:2;padding:24px 12px}
+ .identity-grid .logo-cell{grid-column:2;grid-row:2;padding:24px 8px}
+ .identity-grid .logo-cell h2{overflow-wrap:anywhere}
+ .identity-grid .logo-cell img{width:100%;margin:20px auto}
+}
+
+/* Definite grid track prevents intrinsic SVG height from exceeding the reveal mask. */
+.logo-art{height:clamp(180px,14vw,280px);min-height:0;grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr)}
+.logo-art .client-logo{display:block;width:72%;height:72%;min-width:0;min-height:0;max-width:100%;max-height:100%;object-fit:contain;align-self:center;justify-self:center}
+@media(max-width:1100px) and (min-width:701px){.logo-art{height:clamp(150px,18vw,200px)}}
+@media(max-width:700px){.logo-art{height:clamp(150px,40vw,240px)}}
+
+/* Full-height supplied originals retain their alpha and bottle proportions. */
+.koch-bottles .koch-bottle{height:94%;width:auto}
+.koch-bottles .koch-bottle-white{left:0;top:0}
+.koch-bottles .koch-bottle-red{left:28%;top:8.95%}
+.koch-bottles .koch-bottle-gold{left:60%;top:0}
+
+/* Final release corrections, 2026-12-04. */
+.intro-copy{width:min(100%,1008px);position:relative;top:-3svh}
+.intro-greeting{font-size:clamp(21.6px,2.25vw,36px)}
+.intro h1{font-size:clamp(52.2px,7.65vw,122.4px)}
+.intro-description{font-size:clamp(20.7px,2.25vw,36px)}
+@font-face{font-family:MartianSWD;src:url('../fonts/MartianGrotesk-sWdRg.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:MartianSWD;src:url('../fonts/MartianGrotesk-sWdBd.woff2') format('woff2');font-style:normal;font-weight:700;font-display:swap}
+.slogan .slogan-display{font-family:MartianSWD,sans-serif;font-weight:400;color:#fff;font-synthesis:none}
+.slogan-word{font-weight:700;color:#fff}
+.slogan .slogan-detail{font-weight:400;line-height:1.55}
+.score-dot{display:inline-block;transform-origin:center bottom}
+.campaign-photo figcaption{font-size:12px;font-weight:200;color:#002fa7;background:#fff;padding:6px 8px}
+.koch-copy{display:flex;flex-direction:column}
+.koch-details{flex:1}
+.koch-evolution{display:grid;grid-template-rows:auto 1fr}
+.koch-bottles{margin:0;align-self:stretch;aspect-ratio:auto;min-height:0}
+.koch-bottles .koch-bottle{height:125%;width:auto}
+.koch-bottles .koch-bottle-white{left:-10%;top:-25%}
+.koch-bottles .koch-bottle-red{left:24%;top:-16%}
+.koch-bottles .koch-bottle-gold{left:59%;top:0}
+@media(max-width:1100px){.koch-bottles{aspect-ratio:524/563}.koch-evolution{display:flex}}
+@media(max-width:700px){.intro-greeting{font-size:21.6px}.intro h1{font-size:clamp(45px,9.9vw,68.4px)}.intro-description{font-size:20.7px}.intro-copy{max-width:486px}}
+/* Definite stage height keeps percentage-sized bottles resolvable in desktop grid. */
+.koch-bottles{height:57cqw}
+@media(max-width:1100px){.koch-bottles{height:107.44cqw;aspect-ratio:524/563}}
+@media(max-width:360px){.slogan .slogan-display{font-size:22px}}
