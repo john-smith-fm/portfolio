@@ -25,6 +25,22 @@ for(const e of ['pointerup','pointercancel','lostpointercapture'])track.addEvent
 track.addEventListener('dragstart',e=>e.preventDefault());
 track.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();cancel();track.scrollLeft+=e.deltaX;normalize();clearTimeout(track.filmWheel);track.filmWheel=setTimeout(()=>animate(nearest(track.scrollLeft)),140)},{passive:false});
 track.addEventListener('focusin',e=>{const i=originals.indexOf(e.target.closest('.misc-card'));if(i>=0&&i!==active-n)animate(n+i,0)});
-function resize(){cancelAnimationFrame(resizeFrame);resizeFrame=requestAnimationFrame(()=>{cancel();measure();finish(active)})}
-measure();finish(n);if('ResizeObserver'in window)new ResizeObserver(resize).observe(track);else addEventListener('resize',resize);
+// Match the rendered Nostra section, capped at the visible desktop viewport.
+const section=track.closest('.misc'),nostra=document.querySelector('#project-7'),heading=section.querySelector('.project-heading');
+const desktop=matchMedia('(min-width:1101px)');
+function fit(){
+ if(!desktop.matches||!nostra){section.classList.remove('film-fitted');return;}
+ const target=Math.min(nostra.offsetHeight,window.innerHeight);
+ if(target<=0)return;
+ section.style.setProperty('--misc-height',target+'px');section.classList.add('film-fitted');
+ const cs=getComputedStyle(track),available=track.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
+ // Reserve the collapsed captions, including the project-description toggle.
+ const font=parseFloat(getComputedStyle(originals[0].querySelector('.misc-caption')).fontSize)||16;
+ const reserve=Math.max(94,Math.ceil(font*5.25+16));
+ section.style.setProperty('--misc-image-height',Math.max(1,Math.floor(available-reserve))+'px');
+}
+function resize(){cancelAnimationFrame(resizeFrame);resizeFrame=requestAnimationFrame(()=>{cancel();fit();measure();finish(active)})}
+fit();measure();finish(n);
+if('ResizeObserver'in window){const ro=new ResizeObserver(resize);[track,heading,nostra].filter(Boolean).forEach(el=>ro.observe(el));}
+addEventListener('resize',resize,{passive:true});document.fonts?.ready.then(resize);
 })();
