@@ -1,0 +1,7 @@
+.koch-bottles .koch-kaleido{display:none;position:absolute;inset:0;overflow:hidden;isolation:isolate;background:#002fa7;touch-action:pan-y}
+.koch-bottles.kaleido-ready>.koch-bottle{visibility:hidden}
+.koch-bottles.kaleido-ready .koch-kaleido{display:block}
+.koch-kaleido canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
+.koch-kaleido canvas:active{cursor:grabbing}
+.koch-kaleido .koch-kaleido-center{position:absolute;left:50%;top:50%;height:83%;width:auto;max-width:45%;max-height:83%;object-fit:contain;transform:translate(-50%,-50%);filter:drop-shadow(8px 12px 12px rgba(0,0,0,.38));pointer-events:none;z-index:1}
+@media(prefers-reduced-motion:reduce){.koch-kaleido canvas{cursor:default}}

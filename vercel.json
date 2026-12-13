@@ -17,6 +17,14 @@
     {
       "source": "/hello/",
       "destination": "/hello/index.html"
+    },
+    {
+      "source": "/667",
+      "destination": "/667/index.html"
+    },
+    {
+      "source": "/667/",
+      "destination": "/667/index.html"
     }
   ]
 }
