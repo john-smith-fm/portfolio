@@ -1,10 +1,11 @@
 (()=>{'use strict';
-const stage=document.querySelector('.byd-phone-stage'),video=stage?.querySelector('video'),button=document.querySelector('.byd-phone-toggle');if(!stage||!video||!button)return;
+const stage=document.querySelector('.byd-phone-stage'),video=stage?.querySelector('video');if(!stage||!video)return;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)'),clamp=(n)=>Math.min(1,Math.max(0,n)),smooth=t=>t*t*(3-2*t);let visible=false,userPaused=false,manualPlay=false;
-video.muted=true;button.hidden=false;
-function syncButton(){button.setAttribute('aria-pressed',String(!video.paused));button.setAttribute('aria-label',video.paused?'BYD videó lejátszása':'BYD videó szüneteltetése');}
+video.muted=true;video.tabIndex=0;video.setAttribute('role','button');
+function syncButton(){video.setAttribute('aria-pressed',String(!video.paused));video.setAttribute('aria-label',video.paused?'BYD videó lejátszása':'BYD videó szüneteltetése');}
 function playback(){if(visible&&!document.hidden&&!userPaused&&(!reduced.matches||manualPlay)){const promise=video.play();promise?.catch(syncButton)}else video.pause();syncButton();}
-button.addEventListener('click',()=>{if(video.paused){userPaused=false;manualPlay=true;visible=true;playback()}else{userPaused=true;manualPlay=false;video.pause();syncButton()}});
+function toggle(){if(video.paused){userPaused=false;manualPlay=true;visible=true;playback()}else{userPaused=true;manualPlay=false;video.pause();syncButton()}}
+video.addEventListener('click',toggle);video.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}});
 video.addEventListener('play',syncButton);video.addEventListener('pause',syncButton);video.addEventListener('error',syncButton);document.addEventListener('visibilitychange',playback);reduced.addEventListener('change',()=>{manualPlay=false;playback();render()});
 function render(){const r=stage.getBoundingClientRect(),fallback=clamp((innerHeight*.8-r.top-r.height*.5)/(innerHeight*.56));const p=window.PortfolioScroll?.progress('byd',fallback)??fallback;
 // One scroll-driven cycle, fixed central axis: 0 → +30 → -30 → 0.
