@@ -1,11 +1,19 @@
+// Initialize expensive media once, when the corresponding block approaches the viewport.
+window.portfolioWhenNear=(element,start,margin='800px 0px')=>{
+ if(!element)return;
+ if(!('IntersectionObserver' in window)){start();return;}
+ const observer=new IntersectionObserver(entries=>{
+  if(entries.some(entry=>entry.isIntersecting)){observer.disconnect();start();}
+ },{rootMargin:margin});
+ observer.observe(element);
+};
 // Preserved navigation and video policy from public/677.html.
 
 (()=>{
  const nav=document.querySelector('header.nav');
  if(!nav)return;
- let lastY=Math.max(0,window.scrollY),distance=0,direction=0,pending=false;
- function show(visible){if(document.querySelector('#intro').getBoundingClientRect().bottom>0)visible=false;nav.classList.toggle('nav-hidden',!visible);nav.inert=!visible;nav.setAttribute('aria-hidden',String(!visible));
-if(!('inert' in HTMLElement.prototype))nav.querySelectorAll('a,button').forEach(el=>{if(!visible){if(!el.hasAttribute('data-old-tabindex'))el.dataset.oldTabindex=el.getAttribute('tabindex')??'';el.tabIndex=-1;}else if(el.hasAttribute('data-old-tabindex')){const old=el.dataset.oldTabindex;old===''?el.removeAttribute('tabindex'):el.setAttribute('tabindex',old);delete el.dataset.oldTabindex;}});}
+ let lastY=Math.max(0,window.scrollY),distance=0,direction=0,pending=false,keyboard=false;
+ function show(visible){if(keyboard)visible=true;else if(document.querySelector('#intro').getBoundingClientRect().bottom>0)visible=false;nav.classList.toggle('nav-hidden',!visible);nav.inert=!visible;nav.setAttribute('aria-hidden',String(!visible));}
  function update(){
   pending=false;
   const y=Math.max(0,Math.min(window.scrollY,Math.max(0,document.documentElement.scrollHeight-innerHeight)));
@@ -20,6 +28,9 @@ if(!('inert' in HTMLElement.prototype))nav.querySelectorAll('a,button').forEach(
   if(direction>0 && distance>=10)show(false);
  }
  show(false);
+ // Keyboard users keep the navigation reachable: the first Tab press reveals it, a pointer press restores the scroll behaviour.
+ addEventListener('keydown',e=>{if(e.key==='Tab'&&!keyboard){keyboard=true;show(true)}},true);
+ addEventListener('pointerdown',()=>{if(keyboard){keyboard=false;update()}},{passive:true,capture:true});
  addEventListener('scroll',()=>{if(!pending){pending=true;requestAnimationFrame(update);}},{passive:true});
 })();
 
@@ -36,9 +47,9 @@ if(!('inert' in HTMLElement.prototype))nav.querySelectorAll('a,button').forEach(
   }else if(document.hidden || !visible) video.pause();
  }
  const observer=new IntersectionObserver(entries=>{
-  visible=entries[0].isIntersecting && entries[0].intersectionRatio>=.25;
+  visible=entries[0].isIntersecting && entries[0].intersectionRatio>=.5;
   syncPlayback();
- },{threshold:[0,.25]});
+ },{threshold:[0,.5]});
  observer.observe(video);
  document.addEventListener('visibilitychange',syncPlayback);function policyChange(){if(autoStarted&&(!desktopVideo.matches||motionVideo.matches||navigator.connection?.saveData)){video.pause();autoStarted=false;}else syncPlayback();}desktopVideo.addEventListener('change',policyChange);motionVideo.addEventListener('change',policyChange);navigator.connection?.addEventListener?.('change',policyChange);video.addEventListener('pointerdown',()=>autoStarted=false);
 })();
@@ -60,27 +71,4 @@ document.addEventListener('click',e=>{if(!e.target.closest('.nav-links'))close()
 document.querySelector('.skip-link').addEventListener('click',()=>document.querySelector('#top').focus({preventScroll:true}));
 document.querySelector('.intro-scroll').addEventListener('click',()=>{const el=document.querySelector('#project-1');el.tabIndex=-1;el.focus({preventScroll:true});});
 
-// Native gallery scrolling replaces the former page-pinned scroll choreography.
-document.documentElement.classList.add('js');
-(()=>{
- const track=document.querySelector('.misc-track'),cards=[...track.querySelectorAll('.misc-card')];
- const prev=document.querySelector('.misc-prev'),next=document.querySelector('.misc-next');
- const reduce=matchMedia('(prefers-reduced-motion:reduce)');
- let active=0,frame=0;
- function position(card){return card.offsetLeft-cards[0].offsetLeft;}
- function status(){frame=0;active=cards.reduce((best,c,i)=>Math.abs(position(c)-track.scrollLeft)<Math.abs(position(cards[best])-track.scrollLeft)?i:best,0);prev.disabled=track.scrollLeft<2;next.disabled=track.scrollLeft>=track.scrollWidth-track.clientWidth-2;}
- function move(delta){const target=Math.max(0,Math.min(cards.length-1,active+delta));track.scrollTo({left:position(cards[target]),behavior:reduce.matches?'instant':'smooth'});}
- prev.addEventListener('click',()=>move(-1));next.addEventListener('click',()=>move(1));
- track.addEventListener('keydown',e=>{if(e.target!==track)return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();move(e.key==='ArrowRight'?1:-1);}if(e.key==='Home'||e.key==='End'){e.preventDefault();track.scrollTo({left:e.key==='Home'?0:track.scrollWidth,behavior:'instant'});}});
- track.addEventListener('scroll',()=>{if(!frame)frame=requestAnimationFrame(status)},{passive:true});addEventListener('resize',status);track.querySelectorAll('img').forEach(img=>img.addEventListener('load',status));status();
-})();
 
-// Move the existing explanation, without duplicating text or animated images.
-(()=>{
- const explanation=document.querySelector('.nostra .rationale');
- const home=document.createComment('Nostra explanation home');
- explanation.before(home);
- const tablet=matchMedia('(min-width:701px) and (max-width:1100px)');
- function arrange(){if(tablet.matches)document.querySelector('.nostra-layout').prepend(explanation);else home.after(explanation)}
- tablet.addEventListener('change',arrange);arrange();
-})();
