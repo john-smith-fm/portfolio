@@ -68,7 +68,7 @@ function controller({element,tracks,config,onHold,onStop,onReset,onStart,onState
   publish(phase);
   animations=active.map((t,i)=>{let frames=phase==='INTRO'?t.intro:t.outro;
    if(previous==='OUTRO'&&phase==='INTRO'||previous==='INTRO'&&phase==='OUTRO')frames=[snapshots[i],...frames.slice(1)];
-   return t.el.animate(frames,{duration:phase==='INTRO'?(t.duration??config.intro):config.outro,delay:phase==='INTRO'?(t.delay??i*config.stagger)+config.delay:(t.outroDelay??0),easing:config.easing,fill:'both'});
+   return t.el.animate(frames,{duration:phase==='INTRO'?(t.duration??config.intro):config.outro,delay:phase==='INTRO'?(t.delay??i*config.stagger)+config.delay:(t.outroDelay??0),easing:t.easing??config.easing,fill:'both'});
   });
   await Promise.all(animations.map(a=>a.finished.catch(()=>{})));if(current!==token)return;
   if(phase==='INTRO'){publish('HOLD');if(visible&&!document.hidden)onHold?.(config);if(full)schedule(config.hold)}else reset();
@@ -187,7 +187,7 @@ function textTracks(selectors,c){return selectors.map((s,i)=>{const el=q(s),e=c.
 configs.hello={...configs.ciao,delay:0,elements:[{...configs.ciao.elements[2],delay:0}]};
 add('hello','Fábik Máté','.intro-copy',c=>[
  ...textTracks(['#intro-name'],c),
- {el:q('.intro-description'),delay:150,duration:0,
+ {el:q('.intro-description'),delay:c.intro,duration:350,easing:'ease-in-out',
   intro:[{opacity:0},{opacity:1}],outro:[{opacity:1},{opacity:0}],final:{opacity:1}}
 ]);
 add('ciao','Ciao!','#contact',c=>textTracks(['.contact-email','.contact-phone','.contact-ciao .kinetic-word'],c));
