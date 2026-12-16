@@ -331,7 +331,7 @@ img {max-width:100%}
 }
 @media (prefers-reduced-motion:reduce) {
   html {scroll-behavior:auto}
-  * {animation:none!important;transition:none!important}
+  *,*::before,*::after {animation:none!important;transition:none!important}
 }
 /* Approved media update: BYD event cutout and both Ruszkik haza visuals. */
 .byd-grid {position:relative}
@@ -578,7 +578,7 @@ body {font-family:CinkeMotion,sans-serif}
 /* ── Review patch, 2026-12-05 ───────────────────────────────────────────── */
 /* No flash before the hero intro; if the script fails, the hero shows after 3 s anyway. */
 @keyframes motion-failsafe{to{opacity:1}}
-.js .intro-copy:not([data-motion-state]) :is(.intro-greeting,#intro-name,.intro-description) {opacity:0;animation:motion-failsafe 0s 3s forwards}
+.js .intro-copy:not([data-motion-state]) :is(#intro-name,.intro-description) {opacity:0;animation:motion-failsafe 0s 3s forwards}
 /* Gallery arrows: aria-disabled keeps keyboard focus; filter is not overridden by the WAAPI opacity. */
 .gallery-buttons button[aria-disabled="true"] {filter:opacity(.4);cursor:default}
 /* Slogan pause control (WCAG 2.2.2). */
@@ -591,7 +591,7 @@ body {font-family:CinkeMotion,sans-serif}
 @keyframes scroll-cue{0%,100%{translate:0 0}50%{translate:0 8px}}
 .intro-scroll {animation:scroll-cue 2.4s ease-in-out 1.5s 3}
 @media (prefers-reduced-motion:reduce) {
-  .js .intro-copy:not([data-motion-state]) :is(.intro-greeting,#intro-name,.intro-description) {opacity:1}
+  .js .intro-copy:not([data-motion-state]) :is(#intro-name,.intro-description) {opacity:1}
   .slogan-pause {display:none}
 }
 /* Programmatic focus targets (main, sections) must not draw the keyboard outline around the whole block. */
@@ -800,7 +800,7 @@ body {font-family:CinkeMotion,sans-serif}
 #intro-paint {display:none;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
 .paint-pending .intro {background:#002fa7}
 .paint-pending #intro-paint {display:block;background:#002fa7}
-.js .intro-copy:not([data-motion-state]) :is(.intro-greeting,#intro-name,.intro-description) {opacity:1;animation:none}
+#intro-name {transform-origin:left center}
 .intro .intro-scroll {animation:none}
 @media (prefers-reduced-motion:reduce) {
   .paint-pending .intro {background:white}
@@ -809,17 +809,15 @@ body {font-family:CinkeMotion,sans-serif}
 /* DEV06: typography, corrected identity grid, original logo pieces. */
 .intro .intro-greeting {font-size:clamp(58.32px,6.075vw,97.2px);line-height:1.15;overflow:visible}
 .intro #intro-name,.intro .intro-description,.intro .intro-scroll {color:#ff0000}
-.intro .kinetic-word {display:inline-flex;white-space:nowrap;letter-spacing:inherit}
-.intro .hello-glyph {display:inline-block;transform-origin:center bottom;will-change:transform;font-weight:400}
 .identity-grid .logo-cell {overflow:hidden;position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center}
-.identity-grid .logo-cell h2 {position:absolute;top:3cqw;left:2.8125cqw}
+.identity-grid .logo-cell h3 {position:absolute;top:3cqw;left:2.8125cqw}
 .zenthe-assembly {position:relative;width:min(100%,24.5cqw);aspect-ratio:735/816;isolation:isolate}
 .identity-grid .zenthe-assembly .logo-part {position:absolute;inset:0;width:100%;height:100%;max-width:none;margin:0;object-fit:contain;display:block}
 .zenthe-assembly {display:none}
 .logo-animated .zenthe-assembly {display:block}
 .logo-animated .zenthe-original {display:none}
 .identity-grid .slogan-top {position:relative;display:grid;place-items:center;min-height:0;padding:24px 12px}
-.identity-grid .slogan-top h2 {position:absolute;top:12px;left:12px}
+.identity-grid .slogan-top h3 {position:absolute;top:12px;left:12px}
 .identity-grid .slogan .slogan-display {margin:0;text-align:left;width:max-content;max-width:100%;font-size:clamp(15px,2.1cqw,35px)}
 .identity-grid .zenthe-palette {border-top:1px solid var(--line);border-bottom:0}
 .identity-grid .palette-controls {display:none!important}
@@ -840,9 +838,9 @@ body {font-family:CinkeMotion,sans-serif}
 .newspaper-stage.webgl-ready .paper-webgl {display:block}
 .newspaper-stage.webgl-ready .paper-canvas {display:none}
 .newspaper-stage.webgl-ready .newspaper-book,.newspaper-stage.webgl-ready .newspaper-back {visibility:hidden}
-.identity-grid .slogan-top h2 {left:2.8125cqw;top:3cqw}
+.identity-grid .slogan-top h3 {left:2.8125cqw;top:3cqw}
 @media (max-width:700px) {
-  .identity-grid .slogan-top h2 {left:20px;top:16px}
+  .identity-grid .slogan-top h3 {left:20px;top:16px}
 }
 /* DEV 07: shared native scroll tracks; no wheel/touch interception. */
 .scroll-track {position:relative;min-width:0}
@@ -909,6 +907,8 @@ body {font-family:CinkeMotion,sans-serif}
 .byd-phone-front {transform:translateZ(6px);background:linear-gradient(135deg,#999 0%,#4c4c50 15%,#171719 40%,#777 100%);padding:2.1%;box-shadow:inset 0 0 0 1px #777;backface-visibility:hidden;display:flex}
 .byd-phone-screen {position:relative;width:100%;height:100%;border-radius:14% / 7%;overflow:hidden;background:#101012;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 1px #050505}
 .byd-phone-video {display:block;width:100%;height:auto;max-height:100%;aspect-ratio:4/5;object-fit:contain;background:#101012}
+.byd-playback {position:absolute;inset:0;z-index:3;width:100%;height:100%;padding:0;border:0;background:transparent;cursor:pointer;border-radius:inherit}
+.byd-playback:focus-visible {outline:3px solid white;outline-offset:-5px}
 .byd-phone-island {position:absolute;top:3%;left:50%;transform:translateX(-50%);width:29%;height:3.6%;background:#000;border-radius:999px;z-index:2;box-shadow:0 0 0 1px #1e1e20}
 .byd-phone-island:after {content:"";position:absolute;right:9%;top:32%;width:13%;aspect-ratio:1;border-radius:50%;background:#17243a}
 .byd-phone-gesture {position:absolute;bottom:2.7%;left:50%;transform:translateX(-50%);height:0.8%;width:31%;border-radius:999px;background:#d7d7d7}

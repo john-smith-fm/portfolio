@@ -2,14 +2,15 @@ import {defaults,validate} from './config.js';
 import {controller} from './controller.js';
 import {initZenthe} from './zenthe.js';
 
-await Promise.race([document.fonts.ready,new Promise(done=>setTimeout(done,1500))]);
+// The deferred applied-settings.js supplies the same configuration to all controllers.
 const lab=false;
-// Tuned Lab settings (applied-settings.json) load everywhere; live re-reading on focus is development-only.
+
 const dev=['localhost','127.0.0.1','[::1]'].includes(location.hostname)||location.protocol==='file:';
 const units={},configs=structuredClone(defaults),q=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
 let appliedSignature='';
 async function readApplied(){
- const data=location.protocol==='file:'?(window.PORTFOLIO_APPLIED||{version:1,configs:{}}):await (async()=>{const ctl=new AbortController(),timeout=setTimeout(()=>ctl.abort(),1500);try{const response=await fetch(new URL('./applied-settings.json',new URL('/hello/motion/runtime.js',document.baseURI).href),{cache:dev?'no-store':'default',signal:ctl.signal});if(!response.ok)throw Error('A helyi animációs beállítások nem tölthetők be.');return await response.json()}finally{clearTimeout(timeout)}})();if(data.version!==1||!data.configs||typeof data.configs!=='object')throw Error('Hibás helyi konfiguráció.');
+ const data=window.PORTFOLIO_APPLIED || {version:1,configs:{}};
+ if(data.version!==1||!data.configs||typeof data.configs!=='object')throw Error('Hibás helyi konfiguráció.');
  const next={};for(const [id,value] of Object.entries(data.configs))next[id]=validate(id,value);
  return {next,signature:JSON.stringify(next)};
 }
@@ -18,7 +19,16 @@ const send=data=>{if(lab&&parent!==window)parent.postMessage({channel:'portfolio
 function basic(el,c,i=0){const start={opacity:c.opacity,transform:`translate(${c.x}px,${c.y}px) scale(${c.scale}) rotate(${c.rotation}deg)`},end={opacity:1,transform:'none'};return {el,delay:i*c.stagger,intro:[start,end],outro:[end,start],final:end}}
 function add(id,name,selector,tracks,hooks={}){const element=q(selector);if(!element)return;const api=controller({element,tracks,config:configs[id]||configs.koch,...hooks,onState:state=>send({type:'state',id,state})});units[id]={api,name,element,count:tracks(configs[id]||configs.koch).length};}
 function textTracks(selectors,c){return selectors.map((s,i)=>{const el=q(s),e=c.elements[i],t=basic(el,c,i);t.delay=e.delay;t.intro=[{opacity:0,transform:`translateY(${c.y}px) scale(${e.scale})`,fontWeight:e.weightStart},{opacity:1,transform:'scale(1.025)',fontWeight:e.weightMid,offset:.65},{opacity:1,transform:'none',fontWeight:e.weightEnd}];t.final={opacity:1,transform:'none',fontWeight:e.weightEnd};t.outro=[t.final,{opacity:0,transform:`translateY(${-c.y}px) scale(${e.scale})`,fontWeight:e.weightStart}];return t})}
-// DEV 05: intro-paint.js owns the opening reveal; other motion units unchanged.
+// Keep the footer's motion curve, but start the name immediately.
+configs.hello={...configs.ciao,delay:0,elements:[{...configs.ciao.elements[2],delay:0}]};
+add('hello','Fábik Máté','.intro-copy',c=>{
+ const [name]=textTracks(['#intro-name'],c);
+ // Share the eased timeline. Two identical offsets make the reveal instantaneous.
+ const peak=name.intro[1].offset;
+ return [name,{el:q('.intro-description'),delay:name.delay+100,
+  intro:[{opacity:0},{opacity:0,offset:peak},{opacity:1,offset:peak},{opacity:1}],
+  outro:[{opacity:1},{opacity:0}],final:{opacity:1}}];
+});
 add('ciao','Ciao!','#contact',c=>textTracks(['.contact-email','.contact-phone','.contact-ciao .kinetic-word'],c));
 // Koch logo turn. Where the browser really applies the CSS scroll-driven rule (see motion.css) the rotation is
 // driven by scrolling alone and nothing runs here but the settings bridge; otherwise the timed controller

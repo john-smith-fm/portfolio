@@ -3,6 +3,11 @@
 (() => {
   'use strict';
   const enabled = matchMedia('(min-width:701px) and (prefers-reduced-motion:no-preference)');
+  const coarse = matchMedia('(pointer:coarse)');
+  const probe = document.createElement('div');
+  probe.style.cssText = 'position:fixed;top:0;width:0;height:100lvh;visibility:hidden;pointer-events:none';
+  document.body.append(probe);
+  let width = innerWidth;
   const query = new URLSearchParams(location.search);
   const override = query.has('hold') ? Number(query.get('hold')) : NaN;
   const defaults = {'project-1':5, 'project-2':5, 'project-3':10, misc:5, 'project-4':10, 'project-7':0, 'project-8':0};
@@ -15,7 +20,7 @@
   });
   const animations = [];
   let active = false;
-  const timeline = window.ScrollTimeline && new ScrollTimeline({source:document.documentElement});
+  let timeline = window.ScrollTimeline && new ScrollTimeline({source:document.documentElement});
   const travel = (stop, y) => Math.max(0, Math.min(stop.length, y - stop.start));
   // The animated anchors must keep advancing even when the artwork stands still.
   window.projectHoldTravel = id => {
@@ -71,16 +76,17 @@
       el.style.removeProperty('translate');
       el.style.removeProperty('scroll-margin-top');
     }
+    const height = probe.offsetHeight || innerHeight;
     active = enabled.matches && stops.some(s => s.vh);
     for (const s of stops) {
       if (!active) { s.gap.remove(); continue; }
-      s.length = s === koch || s === nostra ? (s.px || 0) : Math.round(innerHeight * s.vh / 100);
+      s.length = s === koch || s === nostra ? (s.px || 0) : Math.round(height * s.vh / 100);
       if (!s.length) { s.gap.remove(); continue; }
       s.gap.style.height = s.length + 'px';
       if (!s.gap.isConnected) s.el.after(s.gap);
     }
     if (!active) return;
-    const max = document.documentElement.scrollHeight - innerHeight;
+    const max = document.documentElement.scrollHeight - height;
     const moving = stops.filter(s => s.length);
     for (const s of moving) s.start = s.el.getBoundingClientRect().top + scrollY + (s.delay || 0);
     // When the last project and footer together fit inside a tall screen,
@@ -91,32 +97,43 @@
       for (const s of stops) s.gap.remove();
       return;
     }
-    if (timeline) {
-      // Only earlier stops affect the offset before this section. Its own
-      // stop increases the translation from zero to +length over the hold.
+    if (timeline && max > 0) {
+      // Tall windows can push Koch back into the previous hold.
+      // Sample their combined travel at every slope change, just as update() does.
+      const points = new Set([0, max]);
+      for (const s of moving) {
+        points.add(Math.max(0, Math.min(max, s.start)));
+        points.add(Math.max(0, Math.min(max, s.start + s.length)));
+      }
+      const samples = [...points].sort((a,b) => a-b).map(y => ({
+        offset: y / max,
+        shift: moving.reduce((sum,s) => sum + travel(s,y), 0)
+      }));
       let prior = 0;
-
-      for (const el of sections) {
-        const current = stops.find(s => s.el === el);
-
-        let shift = -prior;
-        const frame = y => ({offset:y/max, translate:'0 ' + shift + 'px'});
-        const frames = [frame(0)];
-        for (const s of moving) {
-          frames.push(frame(s.start));
-          shift += s.length;
-          frames.push(frame(s.start + s.length));
+      try {
+        for (const el of sections) {
+          const frames = samples.map(({offset,shift}) => ({
+            offset, translate: '0 ' + (shift - prior) + 'px'
+          }));
+          animations.push(el.animate(frames, {timeline, fill:'both'}));
+          prior += stops.find(s => s.el === el)?.length || 0;
         }
-        frames.push(frame(max));
-        animations.push(el.animate(frames, {timeline, fill:'both'}));
-        if (current) prior += current.length;
+      } catch {
+        // Use the existing scroll handler for all sections, never a partial timeline.
+        animations.splice(0).forEach(a => a.cancel());
+        timeline = null;
       }
     }
     update();
   }
   addEventListener('scroll', update, {passive:true});
   enabled.addEventListener('change', measure);
-  addEventListener('resize', measure);
+  addEventListener('resize', () => {
+    if (coarse.matches && width === innerWidth) return;
+    width = innerWidth;
+    measure();
+  });
+  screen.orientation?.addEventListener('change', measure);
   const observer = new ResizeObserver(measure);
   for (const el of [...sections,document.querySelector('#intro')]) observer.observe(el);
   measure();
