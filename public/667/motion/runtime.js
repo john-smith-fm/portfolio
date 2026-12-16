@@ -25,7 +25,7 @@ add('hello','Fábik Máté','.intro-copy',c=>{
  const [name]=textTracks(['#intro-name'],c);
  // Share the eased timeline. Two identical offsets make the reveal instantaneous.
  const peak=name.intro[1].offset;
- return [name,{el:q('.intro-description'),delay:name.delay,
+ return [name,{el:q('.intro-description'),delay:name.delay+100,
   intro:[{opacity:0},{opacity:0,offset:peak},{opacity:1,offset:peak},{opacity:1}],
   outro:[{opacity:1},{opacity:0}],final:{opacity:1}}];
 });
