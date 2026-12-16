@@ -185,11 +185,14 @@ function add(id,name,selector,tracks,hooks={}){const element=q(selector);if(!ele
 function textTracks(selectors,c){return selectors.map((s,i)=>{const el=q(s),e=c.elements[i],t=basic(el,c,i);t.delay=e.delay;t.intro=[{opacity:0,transform:`translateY(${c.y}px) scale(${e.scale})`,fontWeight:e.weightStart},{opacity:1,transform:'scale(1.025)',fontWeight:e.weightMid,offset:.65},{opacity:1,transform:'none',fontWeight:e.weightEnd}];t.final={opacity:1,transform:'none',fontWeight:e.weightEnd};t.outro=[t.final,{opacity:0,transform:`translateY(${-c.y}px) scale(${e.scale})`,fontWeight:e.weightStart}];return t})}
 // Keep the footer's motion curve, but start the name immediately.
 configs.hello={...configs.ciao,delay:0,elements:[{...configs.ciao.elements[2],delay:0}]};
-add('hello','Fábik Máté','.intro-copy',c=>[
- ...textTracks(['#intro-name'],c),
- {el:q('.intro-description'),delay:c.intro,duration:350,easing:'ease-in-out',
-  intro:[{opacity:0},{opacity:1}],outro:[{opacity:1},{opacity:0}],final:{opacity:1}}
-]);
+add('hello','Fábik Máté','.intro-copy',c=>{
+ const [name]=textTracks(['#intro-name'],c);
+ // Share the eased timeline. Two identical offsets make the reveal instantaneous.
+ const peak=name.intro[1].offset;
+ return [name,{el:q('.intro-description'),delay:name.delay,
+  intro:[{opacity:0},{opacity:0,offset:peak},{opacity:1,offset:peak},{opacity:1}],
+  outro:[{opacity:1},{opacity:0}],final:{opacity:1}}];
+});
 add('ciao','Ciao!','#contact',c=>textTracks(['.contact-email','.contact-phone','.contact-ciao .kinetic-word'],c));
 // Koch logo turn. Where the browser really applies the CSS scroll-driven rule (see motion.css) the rotation is
 // driven by scrolling alone and nothing runs here but the settings bridge; otherwise the timed controller
