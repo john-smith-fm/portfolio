@@ -1,29 +1,29 @@
 window.ZENTHE_PORTAL_MANIFEST = {
   "variants": [
     {
-      "geometry": "/667/media/zenthe-layers/portal-geometry.webp",
-      "figure": "/667/media/zenthe-layers/portal-musician.webp",
+      "geometry": "/667/media/zenthe-layers/hatter_01.webp",
+      "figure": "/667/media/zenthe-layers/szobor_01.webp",
       "label": "Nagybőgős"
     },
     {
-      "geometry": null,
-      "figure": null,
-      "label": "02"
+      "geometry": "/667/media/zenthe-layers/hatter_02.webp",
+      "figure": "/667/media/zenthe-layers/szobor_02.webp",
+      "label": "Éneklő hármas"
     },
     {
-      "geometry": null,
-      "figure": null,
-      "label": "03"
+      "geometry": "/667/media/zenthe-layers/hatter_03.webp",
+      "figure": "/667/media/zenthe-layers/szobor_03.webp",
+      "label": "Hegedűs"
     },
     {
-      "geometry": null,
-      "figure": null,
-      "label": "04"
+      "geometry": "/667/media/zenthe-layers/hatter_04.webp",
+      "figure": "/667/media/zenthe-layers/szobor_04.webp",
+      "label": "Család"
     },
     {
-      "geometry": null,
-      "figure": null,
-      "label": "05"
+      "geometry": "/667/media/zenthe-layers/hatter_05.webp",
+      "figure": "/667/media/zenthe-layers/szobor_05.webp",
+      "label": "Négy nőalak"
     },
     {
       "geometry": "/667/media/zenthe-layers/hatter_06.webp",
@@ -32,13 +32,8 @@ window.ZENTHE_PORTAL_MANIFEST = {
     },
     {
       "geometry": "/667/media/zenthe-layers/hatter_07.webp",
-      "figure": "/667/media/zenthe-layers/hatter_07-1.webp",
+      "figure": "/667/media/zenthe-layers/szobor_07.webp",
       "label": "Hárfás"
-    },
-    {
-      "geometry": null,
-      "figure": null,
-      "label": "08"
     }
   ]
 };

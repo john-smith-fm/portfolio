@@ -2,14 +2,15 @@ import {defaults,validate} from './config.js';
 import {controller} from './controller.js';
 import {initZenthe} from './zenthe.js';
 
-await Promise.race([document.fonts.ready,new Promise(done=>setTimeout(done,1500))]);
+// The deferred applied-settings.js supplies the same configuration to all controllers.
 const lab=false;
-// Tuned Lab settings (applied-settings.json) load everywhere; live re-reading on focus is development-only.
+
 const dev=['localhost','127.0.0.1','[::1]'].includes(location.hostname)||location.protocol==='file:';
 const units={},configs=structuredClone(defaults),q=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
 let appliedSignature='';
 async function readApplied(){
- const data=location.protocol==='file:'?(window.PORTFOLIO_APPLIED||{version:1,configs:{}}):await (async()=>{const ctl=new AbortController(),timeout=setTimeout(()=>ctl.abort(),1500);try{const response=await fetch(new URL('./applied-settings.json',new URL('/667/motion/runtime.js',document.baseURI).href),{cache:dev?'no-store':'default',signal:ctl.signal});if(!response.ok)throw Error('A helyi animációs beállítások nem tölthetők be.');return await response.json()}finally{clearTimeout(timeout)}})();if(data.version!==1||!data.configs||typeof data.configs!=='object')throw Error('Hibás helyi konfiguráció.');
+ const data=window.PORTFOLIO_APPLIED || {version:1,configs:{}};
+ if(data.version!==1||!data.configs||typeof data.configs!=='object')throw Error('Hibás helyi konfiguráció.');
  const next={};for(const [id,value] of Object.entries(data.configs))next[id]=validate(id,value);
  return {next,signature:JSON.stringify(next)};
 }

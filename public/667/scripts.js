@@ -1,3 +1,12 @@
+// Initialize expensive media once, when the corresponding block approaches the viewport.
+window.portfolioWhenNear=(element,start,margin='800px 0px')=>{
+ if(!element)return;
+ if(!('IntersectionObserver' in window)){start();return;}
+ const observer=new IntersectionObserver(entries=>{
+  if(entries.some(entry=>entry.isIntersecting)){observer.disconnect();start();}
+ },{rootMargin:margin});
+ observer.observe(element);
+};
 // Preserved navigation and video policy from public/677.html.
 
 (()=>{
@@ -62,5 +71,4 @@ document.addEventListener('click',e=>{if(!e.target.closest('.nav-links'))close()
 document.querySelector('.skip-link').addEventListener('click',()=>document.querySelector('#top').focus({preventScroll:true}));
 document.querySelector('.intro-scroll').addEventListener('click',()=>{const el=document.querySelector('#project-1');el.tabIndex=-1;el.focus({preventScroll:true});});
 
-// Filmszalag: single controller, loaded separately.
-document.documentElement.classList.add('js');
+
