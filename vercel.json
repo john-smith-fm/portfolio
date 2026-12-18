@@ -25,6 +25,14 @@
     {
       "source": "/667/",
       "destination": "/667/index.html"
+    },
+    {
+      "source": "/ludwig",
+      "destination": "/ludwig/index.html"
+    },
+    {
+      "source": "/ludwig/",
+      "destination": "/ludwig/index.html"
     }
   ]
 }
