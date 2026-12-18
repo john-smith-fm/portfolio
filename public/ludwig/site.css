@@ -1191,3 +1191,14 @@ html:not(.js) .nostra-composition .newspaper-stage::after {display:block }
   #wtw .wtw-carousel-media .gallery-buttons {padding:16px 20px 0}
   #wtw .wtw-carousel-media .wtw-cards {--wtw-card-size:84cqw;padding-block:20px}
 }
+
+/* V09 production: align the actual 4:5 image edges to the 20 px gap. */
+#wtw .wtw-carousel-media .wtw-cards {
+  --wtw-card-size:min(clamp(192px,28.8vw,520px),44.8cqw);
+}
+#wtw .wtw-carousel-media .wtw-card {aspect-ratio:4/5}
+#wtw .copy p:not(.categories):not(.wtw-hashtags) {font-weight:400}
+#wtw .wtw-specific.copy p:last-child {font-weight:100}
+@media(max-width:700px){
+  #wtw .wtw-carousel-media .wtw-cards {--wtw-card-size:67.2cqw}
+}
