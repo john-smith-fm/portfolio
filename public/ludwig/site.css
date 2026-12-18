@@ -1209,3 +1209,10 @@ html:not(.js) .nostra-composition .newspaper-stage::after {display:block }
 @media(max-width:700px){
   #wtw .wtw-video video {height:auto}
 }
+
+/* V11: desktop video scale and the two social captions. */
+@media(min-width:701px){
+  #wtw .wtw-reel {grid-template-columns:minmax(0,1.1fr) minmax(0,.8fr) minmax(0,1.1fr)}
+}
+#wtw :is(.wtw-specific,.wtw-carousel-copy) > h3 {color:#0044c9}
+#wtw :is(.wtw-specific,.wtw-carousel-copy) > p:not(:last-child) {font-weight:300}
