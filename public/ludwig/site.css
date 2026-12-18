@@ -578,7 +578,7 @@ body {font-family:CinkeMotion,sans-serif}
 /* ── Review patch, 2026-12-05 ───────────────────────────────────────────── */
 /* No flash before the hero intro; if the script fails, the hero shows after 3 s anyway. */
 @keyframes motion-failsafe{to{opacity:1}}
-.js .intro-copy:not([data-motion-state]) :is(.intro-greeting,#intro-name,.intro-description) {opacity:0;animation:motion-failsafe 0s 3s forwards}
+.js .intro-copy:not([data-motion-state]) :is(#intro-name,.intro-description) {opacity:0;animation:motion-failsafe 0s 3s forwards}
 /* Gallery arrows: aria-disabled keeps keyboard focus; filter is not overridden by the WAAPI opacity. */
 .gallery-buttons button[aria-disabled="true"] {filter:opacity(.4);cursor:default}
 /* Slogan pause control (WCAG 2.2.2). */
@@ -591,7 +591,7 @@ body {font-family:CinkeMotion,sans-serif}
 @keyframes scroll-cue{0%,100%{translate:0 0}50%{translate:0 8px}}
 .intro-scroll {animation:scroll-cue 2.4s ease-in-out 1.5s 3}
 @media (prefers-reduced-motion:reduce) {
-  .js .intro-copy:not([data-motion-state]) :is(.intro-greeting,#intro-name,.intro-description) {opacity:1}
+  .js .intro-copy:not([data-motion-state]) :is(#intro-name,.intro-description) {opacity:1}
   .slogan-pause {display:none}
 }
 /* Programmatic focus targets (main, sections) must not draw the keyboard outline around the whole block. */
@@ -800,7 +800,7 @@ body {font-family:CinkeMotion,sans-serif}
 #intro-paint {display:none;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
 .paint-pending .intro {background:#002fa7}
 .paint-pending #intro-paint {display:block;background:#002fa7}
-.js .intro-copy:not([data-motion-state]) :is(.intro-greeting,#intro-name,.intro-description) {opacity:1;animation:none}
+#intro-name {transform-origin:left center}
 .intro .intro-scroll {animation:none}
 @media (prefers-reduced-motion:reduce) {
   .paint-pending .intro {background:white}
@@ -1161,7 +1161,6 @@ html:not(.js) .nostra-composition .newspaper-stage::after {display:block }
   align-items:stretch;
 }
 #wtw .wtw-carousel-copy {min-width:0;overflow-wrap:anywhere}
-#wtw .wtw-carousel-copy .wtw-hashtags {font-weight:100}
 #wtw .wtw-carousel-media {
   display:flex;
   flex-direction:column;
@@ -1197,8 +1196,16 @@ html:not(.js) .nostra-composition .newspaper-stage::after {display:block }
   --wtw-card-size:min(clamp(192px,28.8vw,520px),44.8cqw);
 }
 #wtw .wtw-carousel-media .wtw-card {aspect-ratio:4/5}
-#wtw .copy p:not(.categories):not(.wtw-hashtags) {font-weight:400}
-#wtw .wtw-specific.copy p:last-child {font-weight:100}
 @media(max-width:700px){
   #wtw .wtw-carousel-media .wtw-cards {--wtw-card-size:67.2cqw}
+}
+
+/* V10 – the video fills the media grid cell, without cropping its composition. */
+#wtw .wtw-video {padding:0;min-height:0;display:grid;place-items:stretch}
+#wtw .wtw-video video {width:100%;height:100%;max-width:none;min-height:0;aspect-ratio:9/16;object-fit:contain}
+@media(min-width:701px){
+  #wtw .wtw-video {aspect-ratio:9/16}
+}
+@media(max-width:700px){
+  #wtw .wtw-video video {height:auto}
 }

@@ -68,7 +68,7 @@ function controller({element,tracks,config,onHold,onStop,onReset,onStart,onState
   publish(phase);
   animations=active.map((t,i)=>{let frames=phase==='INTRO'?t.intro:t.outro;
    if(previous==='OUTRO'&&phase==='INTRO'||previous==='INTRO'&&phase==='OUTRO')frames=[snapshots[i],...frames.slice(1)];
-   return t.el.animate(frames,{duration:phase==='INTRO'?(t.duration??config.intro):config.outro,delay:phase==='INTRO'?(t.delay??i*config.stagger)+config.delay:(t.outroDelay??0),easing:config.easing,fill:'both'});
+   return t.el.animate(frames,{duration:phase==='INTRO'?(t.duration??config.intro):config.outro,delay:phase==='INTRO'?(t.delay??i*config.stagger)+config.delay:(t.outroDelay??0),easing:t.easing??config.easing,fill:'both'});
   });
   await Promise.all(animations.map(a=>a.finished.catch(()=>{})));if(current!==token)return;
   if(phase==='INTRO'){publish('HOLD');if(visible&&!document.hidden)onHold?.(config);if(full)schedule(config.hold)}else reset();
@@ -182,7 +182,16 @@ const send=data=>{if(lab&&parent!==window)parent.postMessage({channel:'portfolio
 function basic(el,c,i=0){const start={opacity:c.opacity,transform:`translate(${c.x}px,${c.y}px) scale(${c.scale}) rotate(${c.rotation}deg)`},end={opacity:1,transform:'none'};return {el,delay:i*c.stagger,intro:[start,end],outro:[end,start],final:end}}
 function add(id,name,selector,tracks,hooks={}){const element=q(selector);if(!element)return;const api=controller({element,tracks,config:configs[id]||configs.koch,...hooks,onState:state=>send({type:'state',id,state})});units[id]={api,name,element,count:tracks(configs[id]||configs.koch).length};}
 function textTracks(selectors,c){return selectors.map((s,i)=>{const el=q(s),e=c.elements[i],t=basic(el,c,i);t.delay=e.delay;t.intro=[{opacity:0,transform:`translateY(${c.y}px) scale(${e.scale})`,fontWeight:e.weightStart},{opacity:1,transform:'scale(1.025)',fontWeight:e.weightMid,offset:.65},{opacity:1,transform:'none',fontWeight:e.weightEnd}];t.final={opacity:1,transform:'none',fontWeight:e.weightEnd};t.outro=[t.final,{opacity:0,transform:`translateY(${-c.y}px) scale(${e.scale})`,fontWeight:e.weightStart}];return t})}
-// DEV 05: intro-paint.js owns the opening reveal; other motion units unchanged.
+// Keep the footer's motion curve, but start the name immediately.
+configs.hello={...configs.ciao,delay:0,elements:[{...configs.ciao.elements[2],delay:0}]};
+add('hello','Fábik Máté','.intro-copy',c=>{
+ const [name]=textTracks(['#intro-name'],c);
+ // Share the eased timeline. Two identical offsets make the reveal instantaneous.
+ const peak=name.intro[1].offset;
+ return [name,{el:q('.intro-description'),delay:name.delay+100,
+  intro:[{opacity:0},{opacity:0,offset:peak},{opacity:1,offset:peak},{opacity:1}],
+  outro:[{opacity:1},{opacity:0}],final:{opacity:1}}];
+});
 add('ciao','Ciao!','#contact',c=>textTracks(['.contact-email','.contact-phone','.contact-ciao .kinetic-word'],c));
 // Koch logo turn. Where the browser really applies the CSS scroll-driven rule (see motion.css) the rotation is
 // driven by scrolling alone and nothing runs here but the settings bridge; otherwise the timed controller
