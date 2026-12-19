@@ -33,6 +33,14 @@
     {
       "source": "/ludwig/",
       "destination": "/ludwig/index.html"
+    },
+    {
+      "source": "/mutargy",
+      "destination": "/mutargy/index.html"
+    },
+    {
+      "source": "/mutargy/",
+      "destination": "/mutargy/index.html"
     }
   ]
 }
